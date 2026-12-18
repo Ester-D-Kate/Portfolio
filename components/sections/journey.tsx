@@ -11,15 +11,15 @@ const timeline = [
 export function Journey() {
   return (
     <>
-      <section className="mx-auto w-[min(1280px,calc(100%-1.5rem))] py-24 md:w-[min(1280px,calc(100%-3rem))] md:py-36" id="experience">
+      <section className="mx-auto w-[min(1180px,calc(100%-2.5rem))] py-24 md:w-[min(1180px,calc(100%-4rem))] md:py-24" id="experience">
         <SectionHeading
           eyebrow="The journey · 03"
           title="Learning in public."
           copy="Research, production software, two degrees, and a lot of workbench experiments."
         />
-        <div className="divide-y divide-line border-y border-line">
+        <div className="timeline surface divide-y divide-line">
           {timeline.map(([date, role, place, detail, description]) => (
-            <article className="grid gap-5 py-8 md:grid-cols-[.32fr_1fr_1fr] md:gap-8" key={date}>
+            <article className="reveal grid gap-4 py-8 lg:grid-cols-[.52fr_1fr_1fr] lg:gap-8" key={date}>
               <p className="font-mono text-xs uppercase tracking-[.1em] text-mocha">{date}</p>
               <div>
                 <p className="text-sm text-muted">{role}</p>
@@ -33,18 +33,18 @@ export function Journey() {
           ))}
         </div>
       </section>
-      <section className="bg-espresso py-24 text-paper-light md:py-32">
-        <div className="mx-auto grid w-[min(1280px,calc(100%-1.5rem))] gap-14 md:w-[min(1280px,calc(100%-3rem))] md:grid-cols-[.8fr_1.2fr] md:items-end">
+      <section className="awards bg-espresso py-24 text-paper-light md:py-32">
+        <div className="reveal mx-auto grid w-[min(1180px,calc(100%-2.5rem))] gap-14 md:w-[min(1180px,calc(100%-4rem))] lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[.13em] text-clay">Small victories</p>
-            <h2 className="mt-5 font-serif text-6xl leading-[.86] tracking-[-.06em] md:text-8xl">Built, broken,<br /><em className="text-clay">awarded.</em></h2>
+            <p className="font-mono text-xs uppercase tracking-[.13em] text-[#ffc797]">Small victories</p>
+            <h2 className="mt-5 font-serif text-6xl leading-[.86] tracking-[-.06em] md:text-7xl">Built, broken,<br /><em className="text-[#ffc797]">awarded.</em></h2>
           </div>
           <div className="divide-y divide-white/15 border-y border-white/15">
             {achievements.map((achievement, index) => (
-              <div className="flex items-center justify-between py-4 text-sm" key={achievement}>
-                <span className="font-mono text-xs text-clay">0{index + 1}</span>
+              <div className="award flex items-center gap-5 py-5 text-sm" key={achievement}>
+                <span className="font-mono text-xs text-[#ffc797]">0{index + 1}</span>
                 <strong>{achievement}</strong>
-                <i aria-hidden="true" className="text-clay">✦</i>
+                <i aria-hidden="true" className="ml-auto text-[#ffc797]">✦</i>
               </div>
             ))}
           </div>

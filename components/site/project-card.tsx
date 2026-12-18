@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { AudioWaveform } from "lucide-react";
+
 import { Arrow } from "./section-heading";
 import { CatMark } from "./cat-mark";
 import { Badge } from "@/components/ui/badge";
@@ -7,13 +7,13 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import type { Project, ProjectIcon } from "@/data/portfolio";
 
 const toneClasses: Record<string, string> = {
-  cream: "bg-[#f5efe3] text-espresso",
-  sage: "bg-[#dbe2d2] text-espresso",
-  sand: "bg-[#ead8ba] text-espresso",
-  clay: "bg-[#e7b79d] text-espresso",
-  moss: "bg-[#cdd4bb] text-espresso",
-  blue: "bg-[#c9d7db] text-espresso",
-  rose: "bg-[#e5c4bd] text-espresso",
+  cream: "[--tone:#f5efe3]",
+  sage: "[--tone:#dbe2d2]",
+  sand: "[--tone:#ead8ba]",
+  clay: "[--tone:#e7b79d]",
+  moss: "[--tone:#cdd4bb]",
+  blue: "[--tone:#c9d7db]",
+  rose: "[--tone:#e5c4bd]",
 };
 
 const iconPaths: Record<Exclude<ProjectIcon, "cat" | "audio">, string> = {
@@ -48,10 +48,11 @@ function ProjectIconMark({ icon }: { icon: ProjectIcon }) {
 
   if (icon === "audio") {
     return (
-      <AudioWaveform
-        className="relative size-16 text-mocha transition duration-500 group-hover:scale-110"
-        aria-hidden="true"
-      />
+      <span className="waveform" aria-hidden="true">
+        {[14, 28, 44, 24, 56, 38, 20, 32, 12].map((height, index) => (
+          <i key={height} style={{ height, animationDelay: `-${index * 0.27}s` }} />
+        ))}
+      </span>
     );
   }
 
@@ -79,23 +80,24 @@ export function ProjectCard({
   return (
     <Card
       className={
-        "group relative overflow-hidden rounded-[2rem] border-line p-0 shadow-none transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(49,34,29,.12)] " +
+        "project surface reveal group relative flex flex-col overflow-clip " +
         (toneClasses[project.tone] ?? toneClasses.cream) +
-        (featured ? " md:col-span-2" : "")
+        (featured ? " featured md:col-span-2" : "")
       }
     >
-      <CardHeader className="gap-8 p-6 md:p-8">
-        <div className="flex items-center justify-between gap-4 text-[.65rem] font-bold uppercase tracking-[.13em] text-mocha">
+      <CardHeader className="gap-7 p-5 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[.65rem] font-bold uppercase tracking-[.13em] text-mocha">
           <span>{project.number}</span>
           <Badge variant="status">{project.status}</Badge>
           <span className="ml-auto text-right">{project.type}</span>
         </div>
-        <div className="relative flex min-h-28 items-center justify-center">
-          <span className="absolute size-24 rounded-full border border-current/20 transition duration-500 group-hover:scale-110" />
-          <ProjectIconMark icon={project.icon} />
+        <div className="project-art" aria-hidden="true">
+          <div className="project-icon" data-icon={project.icon}>
+            <ProjectIconMark icon={project.icon} />
+          </div>
         </div>
         <div>
-          <h3 className="font-serif text-4xl leading-none tracking-[-.05em] md:text-5xl">
+          <h3 className="font-serif text-4xl leading-none tracking-[-.05em] lg:text-5xl">
             {project.name}
           </h3>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
@@ -103,7 +105,7 @@ export function ProjectCard({
           </p>
         </div>
       </CardHeader>
-      <CardContent className="px-6 pb-7 md:px-8">
+      <CardContent className="px-5 pb-7 sm:px-8">
         <ul className="flex flex-wrap gap-2" aria-label={project.name + " technologies"}>
           {project.stack.map((item) => (
             <li
@@ -115,23 +117,23 @@ export function ProjectCard({
           ))}
         </ul>
       </CardContent>
-      <CardFooter className="justify-between gap-4 border-t border-current/10 px-6 py-5 md:px-8">
+      <CardFooter className="project-footer flex items-center flex-wrap justify-between gap-4 border-t border-current/10 px-5 py-5 sm:px-8">
         <span className="text-xs font-semibold text-muted">{getSourceLabel(project.source)}</span>
         <div className="flex flex-wrap items-center justify-end gap-4">
           {project.href ? (
             <a
-              className="inline-flex items-center gap-2 text-xs font-bold text-mocha transition hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
+              className="inline-flex items-center gap-2 text-xs font-bold text-mocha transition hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={"Open " + project.name + " on GitHub"}
             >
-              Repository <Arrow />
+              {project.source === "release" ? "Releases" : "Repository"} <Arrow />
             </a>
           ) : null}
           {project.liveHref ? (
             <a
-              className="inline-flex items-center gap-2 text-xs font-bold text-mocha transition hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
+              className="inline-flex items-center gap-2 text-xs font-bold text-mocha transition hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
               href={project.liveHref}
               target="_blank"
               rel="noopener noreferrer"

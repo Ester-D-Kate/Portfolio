@@ -24,8 +24,8 @@ export function SectionHeading({
   copyClassName?: string;
 }) {
   return (
-    <div className="mb-12 grid gap-8 border-t border-line pt-4 md:grid-cols-[20%_1fr_32%] md:items-end md:gap-8 lg:mb-24">
-      <p className="font-mono text-[.68rem] font-bold uppercase tracking-[.13em] text-mocha">
+    <div className="section-heading reveal mb-12 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <p className="lg:col-span-2 font-mono text-[.68rem] font-bold uppercase tracking-[.13em] text-mocha">
         <span className="inline-flex items-center gap-3 border-b border-current pb-2">
           <span className="h-px w-10 bg-current" />
           {eyebrow}
@@ -33,7 +33,7 @@ export function SectionHeading({
       </p>
       <h2
         className={cn(
-          "font-serif text-5xl leading-[.9] tracking-[-.06em] md:text-7xl lg:text-[6.1rem]",
+          "font-serif text-5xl leading-[.98] tracking-[-.05em] md:text-7xl lg:text-[clamp(4rem,6vw,5rem)]",
           titleClassName,
         )}
       >

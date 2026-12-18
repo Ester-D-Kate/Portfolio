@@ -2,8 +2,8 @@ import { CatMark } from "@/components/site/cat-mark";
 
 export function About() {
   return (
-    <section className="mx-auto w-[min(1280px,calc(100%-1.5rem))] py-24 md:w-[min(1280px,calc(100%-3rem))] md:py-36" id="about">
-      <div className="grid gap-12 md:grid-cols-[.45fr_1.55fr] md:gap-20">
+    <section className="mx-auto w-[min(1180px,calc(100%-2.5rem))] py-24 md:w-[min(1180px,calc(100%-4rem))] md:py-24" id="about">
+      <div className="reveal grid gap-12 md:grid-cols-[.45fr_1.55fr] md:gap-20">
         <div className="flex items-start gap-4">
           <CatMark className="w-12 shrink-0 text-mocha" />
           <p className="pt-1 text-xs leading-6 text-muted">A maker at every layer</p>
@@ -19,15 +19,15 @@ export function About() {
           </div>
         </div>
       </div>
-      <div className="mt-20 grid border-y border-line md:grid-cols-3">
+      <div className="metrics surface reveal mt-14 grid lg:grid-cols-3">
         {[
           ["10+", "complete hardware–software systems"],
           ["2", "engineering degrees in progress"],
           ["’23—now", "learning by making"],
         ].map(([value, label]) => (
-          <div className="flex min-h-40 items-end justify-between gap-5 border-line p-5 md:min-h-52 md:border-r md:p-7 last:md:border-r-0" key={value}>
-            <strong className="whitespace-nowrap font-serif text-5xl tracking-[-.06em] md:text-7xl">{value}</strong>
-            <span className="max-w-32 text-right text-xs leading-5 text-muted">{label}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-line p-6 max-lg:border-b lg:flex-col lg:items-start lg:border-r lg:p-9 last:border-0" key={value}>
+            <strong className="whitespace-nowrap font-serif text-5xl tracking-[-.06em] lg:text-6xl">{value}</strong>
+            <span className="lg:text-left text-xs leading-5 text-muted">{label}</span>
           </div>
         ))}
       </div>

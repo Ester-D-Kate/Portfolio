@@ -14,14 +14,15 @@ import { CatMark } from "./cat-mark";
 import { Arrow } from "./section-heading";
 
 const links = [
-  { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
+  { href: "#capabilities", label: "Skills" },
   { href: "#experience", label: "Journey" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="fixed left-1/2 top-4 z-50 flex min-h-16 w-[min(1280px,calc(100%-1.5rem))] -translate-x-1/2 items-center justify-between rounded-full border border-white/40 bg-background/80 px-3 py-2 pl-5 shadow-[0_12px_42px_rgba(49,34,29,.08)] backdrop-blur-xl md:top-4 md:w-[min(1280px,calc(100%-3rem))]">
+    <header className="site-nav fixed left-1/2 top-4 z-50 flex min-h-16 w-[min(1180px,calc(100%-2.5rem))] -translate-x-1/2 items-center justify-between rounded-full border border-line bg-paper-light/85 px-3 py-2 pl-5 backdrop-blur-xl md:top-4 md:w-[min(1180px,calc(100%-4rem))]">
       <a
         className="group flex items-center gap-2.5 font-serif text-xl font-bold italic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
         href="#top"
@@ -41,7 +42,7 @@ export function SiteHeader() {
             {link.label}
           </a>
         ))}
-        <Button asChild variant="ghost" className="bg-espresso text-paper-light hover:bg-mocha">
+        <Button asChild variant="ghost" size="sm" className="px-5 py-2.5 bg-espresso text-paper-light hover:bg-mocha">
           <a href="mailto:mahajanarunya@gmail.com">
             Let&apos;s talk <Arrow />
           </a>

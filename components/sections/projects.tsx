@@ -4,11 +4,11 @@ import { Arrow, SectionHeading } from "@/components/site/section-heading";
 
 export function Projects() {
   return (
-    <section className="mx-auto w-[min(1280px,calc(100%-1.5rem))] py-24 md:w-[min(1280px,calc(100%-3rem))] md:py-36" id="work">
+    <section className="mx-auto w-[min(1180px,calc(100%-2.5rem))] py-24 md:w-[min(1180px,calc(100%-4rem))] md:py-24" id="work">
       <SectionHeading
         eyebrow="Selected work · 01"
         title="Things I’ve made real."
-        copy="Completed builds first, followed by active projects with working demos. Every project opens its verified repository on GitHub."
+        copy="Completed builds first, followed by active projects with working demos. Explore the source code, releases, and live sites below."
       />
       <ProjectGroup
         label="Completed projects"
@@ -22,7 +22,7 @@ export function Projects() {
         projects={incompleteProjects}
       />
       <a
-        className="mt-12 flex items-center justify-between border-b border-line pb-4 text-sm font-bold text-mocha transition hover:border-mocha focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
+        className="reveal mt-12 flex flex-wrap gap-4 items-center justify-between border-b border-line pb-4 text-sm font-bold text-mocha transition hover:border-mocha focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mocha"
         href="https://github.com/Ester-D-Kate?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
